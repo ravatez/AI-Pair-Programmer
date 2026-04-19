@@ -1,0 +1,117 @@
+{
+  "name": "ai-pair-programmer",
+  "displayName": "AI Pair Programmer",
+  "description": "A fully local AI coding assistant for VS Code powered by Ollama.",
+  "version": "0.0.1",
+  "publisher": "ravatez",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.89.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:aiPairProgrammer.chatView",
+    "onCommand:aiPairProgrammer.explainCode",
+    "onCommand:aiPairProgrammer.refactorCode",
+    "onCommand:aiPairProgrammer.debugError",
+    "onCommand:aiPairProgrammer.generateDocstring",
+    "onCommand:aiPairProgrammer.openChat"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiPairProgrammer.explainCode",
+        "title": "AI Pair Programmer: Explain Code"
+      },
+      {
+        "command": "aiPairProgrammer.refactorCode",
+        "title": "AI Pair Programmer: Refactor Code"
+      },
+      {
+        "command": "aiPairProgrammer.debugError",
+        "title": "AI Pair Programmer: Debug Error"
+      },
+      {
+        "command": "aiPairProgrammer.generateDocstring",
+        "title": "AI Pair Programmer: Generate Docstring"
+      },
+      {
+        "command": "aiPairProgrammer.openChat",
+        "title": "AI Pair Programmer: Open Chat"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiPairProgrammer",
+          "title": "AI Pair Programmer",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiPairProgrammer": [
+        {
+          "type": "webview",
+          "id": "aiPairProgrammer.chatView",
+          "name": "Local Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Pair Programmer",
+      "properties": {
+        "aiPairProgrammer.ollamaBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Base URL for the local Ollama server."
+        },
+        "aiPairProgrammer.model": {
+          "type": "string",
+          "default": "deepseek-coder:latest",
+          "description": "Default Ollama model to use for completions and chat."
+        },
+        "aiPairProgrammer.completionModel": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Ollama model override for inline completions."
+        },
+        "aiPairProgrammer.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sampling temperature used for Ollama requests."
+        },
+        "aiPairProgrammer.maxContextChars": {
+          "type": "number",
+          "default": 12000,
+          "minimum": 2000,
+          "description": "Maximum number of source characters sent as file context."
+        },
+        "aiPairProgrammer.enableInlineCompletions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Copilot-style inline completions."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.89.0",
+    "esbuild": "^0.25.4",
+    "typescript": "^5.8.3"
+  }
+}
